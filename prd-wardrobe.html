@@ -1,0 +1,324 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>电子衣橱 - 产品方案</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, "SF Pro Display", "Segoe UI", Roboto, "PingFang SC", "Microsoft YaHei", sans-serif;
+            background: #fff; color: #1a1a2e; line-height: 1.8; -webkit-font-smoothing: antialiased;
+        }
+        .top-bar {
+            position: fixed; top: 0; left: 0; right: 0; height: 52px;
+            background: rgba(51,112,255,0.9); backdrop-filter: blur(12px);
+            display: flex; align-items: center; gap: 24px; padding: 0 32px; z-index: 100;
+        }
+        .top-bar a { color: #fff; text-decoration: none; font-size: 0.85rem; font-weight: 500; }
+        .top-bar a:hover { opacity: 0.8; }
+        .top-bar-title { color: #fff; font-weight: 700; font-size: 0.95rem; }
+        .content { max-width: 820px; margin: 0 auto; padding: calc(52px + 48px) 32px 80px; }
+        .side-nav {
+            position: fixed; left: 0; top: 52px; bottom: 0; width: 220px;
+            padding: 32px 20px 32px 24px; overflow-y: auto; border-right: 1px solid #e5e7eb;
+            background: #fafbfc; display: none;
+        }
+        .side-nav-title { font-size: 0.75rem; font-weight: 600; color: #9ca3af; text-transform: uppercase; letter-spacing: 0.06em; margin-bottom: 12px; }
+        .side-nav a { display: block; font-size: 0.82rem; color: #6b7280; text-decoration: none; padding: 5px 12px; border-radius: 6px; transition: all 0.15s; margin-bottom: 2px; }
+        .side-nav a:hover { color: #1a1a2e; background: #e5e7eb; }
+        .side-nav a.active { color: #3370ff; background: #eef2ff; font-weight: 600; }
+        @media (min-width: 1100px) { .side-nav { display: block; } .content { margin-left: 220px; max-width: 820px; } }
+        @media (min-width: 1400px) { .content { max-width: 960px; } }
+        h1 { font-size: 2rem; font-weight: 700; letter-spacing: -0.02em; margin-bottom: 8px; }
+        .subtitle { font-size: 1.05rem; color: #6b7280; margin-bottom: 40px; }
+        h2 { font-size: 1.35rem; font-weight: 700; margin-top: 48px; margin-bottom: 16px; padding-bottom: 8px; border-bottom: 2px solid #e5e7eb; scroll-margin-top: calc(52px + 24px); }
+        h3 { font-size: 1.1rem; font-weight: 600; margin-top: 28px; margin-bottom: 10px; scroll-margin-top: calc(52px + 24px); }
+        h4 { font-size: 0.95rem; font-weight: 600; margin-top: 20px; margin-bottom: 8px; }
+        p { margin-bottom: 14px; font-size: 0.95rem; }
+        strong { font-weight: 600; }
+        table { width: 100%; border-collapse: collapse; margin: 16px 0 24px; font-size: 0.88rem; }
+        th, td { border: 1px solid #e5e7eb; padding: 10px 14px; text-align: left; }
+        th { background: #f7f8fa; font-weight: 600; }
+        tr:hover td { background: #fafbfc; }
+        ul, ol { margin: 10px 0 18px 24px; font-size: 0.95rem; }
+        li { margin-bottom: 5px; }
+        hr { border: none; border-top: 1px solid #e5e7eb; margin: 36px 0; }
+        .highlight-box { background: #eef2ff; border-left: 4px solid #3370ff; padding: 16px 20px; border-radius: 0 8px 8px 0; margin: 16px 0; font-size: 0.95rem; }
+        .highlight-box-red { background: #fef2f2; border-left: 4px solid #ef4444; padding: 16px 20px; border-radius: 0 8px 8px 0; margin: 16px 0; font-size: 0.95rem; }
+        .highlight-box-green { background: #f0fdf4; border-left: 4px solid #22c55e; padding: 16px 20px; border-radius: 0 8px 8px 0; margin: 16px 0; font-size: 0.95rem; }
+        pre { background: #1e1e2e; color: #cdd6f4; padding: 18px 20px; border-radius: 10px; overflow-x: auto; font-family: "SF Mono", "Fira Code", monospace; font-size: 0.82rem; line-height: 1.6; margin: 12px 0 20px; }
+        code { background: #f1f5f9; padding: 2px 6px; border-radius: 4px; font-family: "SF Mono", "Fira Code", monospace; font-size: 0.85em; color: #475569; }
+        pre code { background: none; padding: 0; color: inherit; }
+        @media (max-width: 640px) { .content { padding: calc(52px + 32px) 18px 60px; } h1 { font-size: 1.6rem; } table { font-size: 0.8rem; } th, td { padding: 8px 10px; } }
+    </style>
+</head>
+<body>
+
+<nav class="top-bar">
+    <a href="index.html">&larr; 返回作品集</a>
+    <span class="top-bar-title">电子衣橱 - 产品方案</span>
+</nav>
+
+<nav class="side-nav">
+    <div class="side-nav-title">目录</div>
+    <a href="#sec-1" class="active">一、核心痛点</a>
+    <a href="#sec-2">二、市场分析</a>
+    <a href="#sec-3">三、目标用户</a>
+    <a href="#sec-4">四、核心功能</a>
+    <a href="#sec-5">五、技术方案</a>
+    <a href="#sec-6">六、商业模式</a>
+    <a href="#sec-7">七、里程碑规划</a>
+    <a href="#sec-8">八、讨论记录</a>
+</nav>
+
+<div class="content">
+
+    <h1>电子衣橱 - 产品方案</h1>
+    <p class="subtitle">AI 驱动的穿搭决策平台，不止于记录，更帮助决策</p>
+
+    <div class="highlight-box">
+        <strong>状态：</strong>需求探索中 &nbsp;|&nbsp; <strong>创建时间：</strong>2026-05-17
+    </div>
+
+    <!-- ==================== 一、项目概述 ==================== -->
+    <h2 id="sec-1">一、项目概述</h2>
+
+    <h3 id="sec-1-1">1.1 一句话描述</h3>
+    <p>（待定）</p>
+
+    <h3 id="sec-1-2">1.2 核心痛点</h3>
+
+    <h4>衣物管理维度 —— "我到底有什么"</h4>
+    <table>
+        <thead><tr><th>痛点</th><th>说明</th></tr></thead>
+        <tbody>
+            <tr><td><strong>衣物可见性丧失</strong></td><td>过季衣物收进收纳箱后脱离视野，导致遗忘其存在、位置、甚至拥有过这件衣服</td></tr>
+            <tr><td><strong>衣物信息无法检索</strong></td><td>无法快速回答"我有哪些衣服"、"某件在哪个箱子"、"我有多少件"等基本问题</td></tr>
+        </tbody>
+    </table>
+
+    <h4>穿搭决策维度 —— "明天穿什么"</h4>
+    <table>
+        <thead><tr><th>痛点</th><th>说明</th></tr></thead>
+        <tbody>
+            <tr><td><strong>搭配试错成本高</strong></td><td>想搭配一套衣服需要反复物理试穿 &rarr; 叠放整理，尤其出游前场景，耗时耗力</td></tr>
+            <tr><td><strong>搭配灵感易丢失</strong></td><td>脑中想到的搭配方案没有记录工具，需要时又想不起来</td></tr>
+            <tr><td><strong>碎片化场景受限</strong></td><td>睡前规划明日穿搭、出行前预览搭配等场景下，无法翻看实物衣橱</td></tr>
+        </tbody>
+    </table>
+
+    <h4>消费决策维度 —— "要不要买/留"</h4>
+    <table>
+        <thead><tr><th>痛点</th><th>说明</th></tr></thead>
+        <tbody>
+            <tr><td><strong>断舍离缺乏依据</strong></td><td>不清楚衣物总量和穿着频率，难以判断哪些该保留、哪些该处理</td></tr>
+            <tr><td><strong>网购决策成本高</strong></td><td>不确定新衣服与已有衣物是否搭配，导致高退货率（尤其女装），且承担退货运费</td></tr>
+        </tbody>
+    </table>
+
+    <div class="highlight-box-red">
+        <strong>层层痛点：</strong>衣物越买越多 &rarr; 过季衣物脱离视野 &rarr; 遗忘存在 &rarr; 搭配时找不到、想不起 &rarr; 买新衣时不知道跟已有衣物是否搭配
+    </div>
+
+    <h3 id="sec-1-3">1.3 为什么是现在？</h3>
+    <div class="highlight-box-green">
+        <ul>
+            <li><strong>中文市场空白</strong>：海外有 Acloset、Stylebook 等成熟产品，国内专业工具极少，用户在用 Notion、iPhone 备忘录等替代方案</li>
+            <li><strong>需求真实存在</strong>：B站"0成本电子衣橱"视频大量播放，小红书 #数字衣橱 #断舍离 话题持续活跃</li>
+            <li><strong>AI 技术成熟</strong>：自动抠图、智能搭配推荐、虚拟试穿等 AI 能力已具备落地条件</li>
+            <li><strong>竞品体验粗糙</strong>：GitHub 开源项目多但产品化不足，存在"技术可行但体验差"的机会窗口</li>
+        </ul>
+    </div>
+
+    <hr>
+
+    <!-- ==================== 二、市场分析 ==================== -->
+    <h2 id="sec-2">二、市场分析</h2>
+
+    <h3 id="sec-2-1">2.1 竞品概览</h3>
+    <p>调研覆盖 14+ 款 App、10 个 GitHub 开源项目，数据来自 App Store、GitHub、B站、小红书。</p>
+    <table>
+        <thead><tr><th>竞品</th><th>核心功能</th><th>特色</th><th>不足</th></tr></thead>
+        <tbody>
+            <tr><td><strong>Acloset</strong></td><td>拍照录入、AI抠图、穿搭组合、日历</td><td>AI抠图强，界面好（~4.7分）</td><td>英文为主，国内用户少</td></tr>
+            <tr><td><strong>Stylebook</strong></td><td>衣物录入、穿搭日历、频率统计</td><td>功能最全面的老牌应用</td><td>英文，学习成本高</td></tr>
+            <tr><td><strong>Cladwell</strong></td><td>AI穿搭推荐、衣橱精简分析</td><td>胶囊衣橱理念</td><td>功能偏少</td></tr>
+            <tr><td><strong>小衣橱</strong></td><td>衣物拍照、分类管理、穿搭组合</td><td>中文用户基础较好</td><td>功能偏基础</td></tr>
+            <tr><td><strong>Notion方案</strong></td><td>数据库+图片管理衣橱</td><td>0成本，灵活自定义</td><td>无AI能力，手动操作多</td></tr>
+        </tbody>
+    </table>
+    <p><em>完整竞品分析（含 GitHub 开源项目、功能对比矩阵、用户痛点洞察）请查看 <a href="competitor-wardrobe.html" style="color:#3370ff;">竞品分析 &rarr;</a></em></p>
+
+    <h3 id="sec-2-2">2.2 差异化机会</h3>
+    <table>
+        <thead><tr><th>机会</th><th>说明</th><th>竞品现状</th></tr></thead>
+        <tbody>
+            <tr><td><strong>知识图谱式穿搭探索</strong></td><td>以图谱形式展示衣物搭配关系，可视化发现穿搭可能性</td><td>无竞品实现</td></tr>
+            <tr><td><strong>虚拟试穿 + 形象定制</strong></td><td>上传个人形象，支持换发型/妆容，衣物可上身预览</td><td>无竞品实现</td></tr>
+            <tr><td><strong>衣物生命周期闭环</strong></td><td>买 &rarr; 穿 &rarr; 卖/捐，打通闲鱼、回收平台</td><td>仅 Save Your Wardrobe 有提醒</td></tr>
+            <tr><td><strong>碎片化场景优化</strong></td><td>睡前规划、出游预览等沉浸式体验</td><td>无竞品专门优化</td></tr>
+            <tr><td><strong>中文市场深耕</strong></td><td>国内专业产品少，用户在用 Notion 等替代方案</td><td>小衣橱等产品功能偏基础</td></tr>
+        </tbody>
+    </table>
+
+    <hr>
+
+    <!-- ==================== 三、目标用户 ==================== -->
+    <h2 id="sec-3">三、目标用户</h2>
+
+    <h3 id="sec-3-1">3.1 用户画像</h3>
+    <p>基于 B站、小红书用户调研提炼：</p>
+    <ul>
+        <li><strong>年龄段</strong>：18-30 岁年轻女性为主</li>
+        <li><strong>特征</strong>：MBTI J 型人格（计划型），有"提前规划穿搭"的习惯</li>
+        <li><strong>核心诉求</strong>：不是"记录"，而是"让衣物随时可浏览、可搭配、可决策"</li>
+        <li><strong>现有行为</strong>：已用手动记录收纳箱、睡前思考搭配等替代方案</li>
+    </ul>
+
+    <h3 id="sec-3-2">3.2 用户场景</h3>
+    <table>
+        <thead><tr><th>场景</th><th>描述</th><th>用户痛点</th></tr></thead>
+        <tbody>
+            <tr><td><strong>出门前搭配</strong></td><td>早上赶时间，需要快速搭好一套衣服出门</td><td>反复试穿耗时，搭配灵感想不起来</td></tr>
+            <tr><td><strong>出游前规划</strong></td><td>旅行前根据目的地天气和行程规划多天穿搭</td><td>试错成本高，衣物搭配效果看不到</td></tr>
+            <tr><td><strong>睡前规划明日穿搭</strong></td><td>睡前想好明天穿什么，但无法翻看实物衣橱</td><td>碎片化场景下无法浏览衣物</td></tr>
+            <tr><td><strong>网购决策</strong></td><td>看到一件新衣服，想知道跟已有衣物是否搭配</td><td>不确定搭配效果，导致高退货率</td></tr>
+            <tr><td><strong>断舍离</strong></td><td>换季整理，决定哪些衣物保留、哪些处理</td><td>不清楚穿着频率，难以决策</td></tr>
+        </tbody>
+    </table>
+
+    <hr>
+
+    <!-- ==================== 四、核心功能 ==================== -->
+    <h2 id="sec-4">四、核心功能</h2>
+
+    <h3 id="sec-4-1">4.1 MVP 功能（最小可行产品）</h3>
+    <p>基于竞品功能矩阵，覆盖竞品已有的核心功能：</p>
+    <table>
+        <thead><tr><th>功能</th><th>优先级</th><th>说明</th></tr></thead>
+        <tbody>
+            <tr><td><strong>衣物拍照录入 + AI 抠图</strong></td><td>P0</td><td>竞品核心功能，Acloset/Whering 均已实现</td></tr>
+            <tr><td><strong>分类管理 + 标签筛选</strong></td><td>P0</td><td>衣橱基础能力，所有竞品标配</td></tr>
+            <tr><td><strong>穿搭组合 + 日历记录</strong></td><td>P0</td><td>穿搭日历是竞品高频功能（Acloset/Stylebook/Whering 均有）</td></tr>
+            <tr><td><strong>天气联动推荐</strong></td><td>P1</td><td>Acloset/Cladwell 已实现，用户认可</td></tr>
+            <tr><td><strong>穿着频率统计</strong></td><td>P1</td><td>Stylebook/Whering 已实现，辅助断舍离决策</td></tr>
+        </tbody>
+    </table>
+
+    <h3 id="sec-4-2">4.2 差异化功能（后续迭代）</h3>
+    <p>竞品均未实现，构成核心护城河：</p>
+    <ul>
+        <li><strong>知识图谱</strong> — 可视化衣物搭配关系，探索穿搭可能性（无竞品实现）</li>
+        <li><strong>虚拟试穿 + 形象定制</strong> — 上传个人形象，支持发型/妆容调整（无竞品实现）</li>
+        <li><strong>平台打通</strong> — 闲鱼二手转卖 + 衣物回收，闭环管理衣物生命周期</li>
+        <li><strong>碎片化场景优化</strong> — 睡前规划、出游预览等沉浸式体验</li>
+    </ul>
+
+    <hr>
+
+    <!-- ==================== 五、技术方案 ==================== -->
+    <h2 id="sec-5">五、技术方案</h2>
+
+    <h3 id="sec-5-1">5.1 产品形态</h3>
+    <p>优先 App（移动端拍照录入是核心场景），后续考虑小程序降低使用门槛。</p>
+
+    <h3 id="sec-5-2">5.2 技术栈参考</h3>
+    <p>基于 GitHub 开源项目的技术趋势：</p>
+    <table>
+        <thead><tr><th>组件</th><th>参考方案</th><th>说明</th></tr></thead>
+        <tbody>
+            <tr><td>移动端</td><td>Flutter / React Native</td><td>Flutter 在开源衣橱项目中最常见</td></tr>
+            <tr><td>前端</td><td>Vue / React + Tailwind</td><td>Libre-Closet 用 Vue/Nuxt，wardrobe-hq 用 Tailwind</td></tr>
+            <tr><td>后端</td><td>Python / TypeScript</td><td>Python + TypeScript 是开源项目主流选择</td></tr>
+            <tr><td>AI 能力</td><td>自动抠图 + 搭配推荐</td><td>wardrowbe、next-wardrobe 等均集成 AI</td></tr>
+            <tr><td>部署</td><td>Docker / PWA</td><td>Libre-Closet 采用 PWA 跨平台方案</td></tr>
+        </tbody>
+    </table>
+
+    <h3 id="sec-5-3">5.3 关键技术难点</h3>
+    <ol>
+        <li><strong>AI 抠图精度</strong>：衣物边缘识别、不同背景下的抠图效果</li>
+        <li><strong>搭配推荐算法</strong>：基于风格、颜色、场景的智能搭配</li>
+        <li><strong>虚拟试穿</strong>：衣物与人体的自然融合、不同体型适配</li>
+    </ol>
+
+    <hr>
+
+    <!-- ==================== 六、商业模式 ==================== -->
+    <h2 id="sec-6">六、商业模式</h2>
+
+    <h3 id="sec-6-1">6.1 盈利方式</h3>
+    <p>（待讨论）参考竞品：Acloset 采用订阅制，Cladwell 免费+高级功能付费。</p>
+
+    <h3 id="sec-6-2">6.2 成本预估</h3>
+    <p>（待讨论）</p>
+
+    <hr>
+
+    <!-- ==================== 七、里程碑规划 ==================== -->
+    <h2 id="sec-7">七、里程碑规划</h2>
+
+    <table>
+        <thead><tr><th>阶段</th><th>时间</th><th>目标</th></tr></thead>
+        <tbody>
+            <tr><td>MVP</td><td></td><td></td></tr>
+            <tr><td>V1.0</td><td></td><td></td></tr>
+            <tr><td>V2.0</td><td></td><td></td></tr>
+        </tbody>
+    </table>
+
+    <hr>
+
+    <!-- ==================== 八、讨论记录 ==================== -->
+    <h2 id="sec-8">八、讨论记录</h2>
+
+    <h3 id="sec-8-1">第一轮：需求探索（2026-05-17）</h3>
+
+    <h4>痛点梳理（二次提炼）</h4>
+    <p>三大维度：</p>
+    <ul>
+        <li><strong>衣物管理</strong>：可见性丧失、信息无法检索、手动记录不可持续</li>
+        <li><strong>穿搭决策</strong>：搭配试错成本高、灵感易丢失、碎片化场景受限</li>
+        <li><strong>消费决策</strong>：断舍离缺乏依据、网购决策成本高</li>
+    </ul>
+
+    <h4>关键洞察</h4>
+    <div class="highlight-box-green">
+        <ul>
+            <li><strong>核心矛盾</strong>：衣物数量增长 vs 物理空间有限 vs 人的记忆力有限</li>
+            <li><strong>层层痛点</strong>：衣物越买越多 &rarr; 过季衣物脱离视野 &rarr; 遗忘存在 &rarr; 搭配时找不到、想不起</li>
+            <li>用户已有"手动记录收纳箱"和"睡前思考搭配"的行为，说明对"数字化衣物索引"和"穿搭规划"有明确需求</li>
+            <li>用户是 MBTI J 型人格（计划型），有"提前规划穿搭"的习惯，这是高频使用场景</li>
+            <li>产品核心价值不只是"记录"，而是"让衣物随时可浏览、可搭配、可决策"</li>
+        </ul>
+    </div>
+
+    <p style="color:#9ca3af;font-size:0.85rem;margin-top:40px;"><em>本文档将持续更新，记录产品从想法到落地的完整过程。</em></p>
+
+</div>
+
+<script>
+document.querySelectorAll('.side-nav a').forEach(link => {
+    link.addEventListener('click', (e) => {
+        e.preventDefault();
+        const target = document.querySelector(link.getAttribute('href'));
+        if (target) target.scrollIntoView({ behavior: 'smooth' });
+    });
+});
+const sections = document.querySelectorAll('h2[id]');
+const navLinks = document.querySelectorAll('.side-nav a');
+const observer = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+        if (entry.isIntersecting) {
+            navLinks.forEach(l => l.classList.remove('active'));
+            const active = document.querySelector(`.side-nav a[href="#${entry.target.id}"]`);
+            if (active) active.classList.add('active');
+        }
+    });
+}, { rootMargin: '-30% 0px -60% 0px' });
+sections.forEach(s => observer.observe(s));
+</script>
+
+</body>
+</html>
